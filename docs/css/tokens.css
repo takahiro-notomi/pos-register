@@ -1,0 +1,37 @@
+:root {
+  --color-bg: #f7f7f7;
+  --color-surface: #ffffff;
+  --color-text: #1a1a1a;
+  --color-text-muted: #6b6b6b;
+  --color-accent: #00b87c;
+  --color-accent-text: #ffffff;
+  --color-danger: #e02020;
+  --color-danger-text: #ffffff;
+  --color-border: #e2e2e2;
+  --color-soldout-bg: #e5e5e5;
+  --color-status-new: #e02020;
+  --color-status-cooking: #f5a623;
+  --color-status-done: #00b87c;
+  --color-status-new-bg: #fdecea;
+  --color-status-cooking-bg: #fff4e0;
+  --color-status-done-bg: #e5f8f0;
+
+  /* 状態のフィードバック（v1.1.0） */
+  --color-offline: #e02020;
+  --color-pro: #ff8a00;
+  --color-pro-bg: #fff4e5;
+  --color-editing: #f5c400;
+  --color-editing-bg: #fff8d6;
+  --color-info: #1f7a4d;
+  --color-report: #c2410c;
+  --color-memo: #2563eb;
+  --frame-width: 6px;
+
+  --radius: 10px;
+  --radius-lg: 14px;
+  --btn-min: 60px;
+  --gap: 12px;
+
+  --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans",
+    "Yu Gothic", sans-serif;
+}

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>管理画面</title>
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/register.css" />
+  <link rel="stylesheet" href="css/order-ui.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+  <script src="demo/backend.js" data-page="admin"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <nav class="sidebar">
+      <button class="sidebar-tab active" data-tab="menu">メニュー管理</button>
+      <button class="sidebar-tab" data-tab="issues">報告 <span class="tab-count" id="issueCount" hidden></span></button>
+      <button class="sidebar-tab" data-tab="sales">売上</button>
+      <button class="sidebar-tab" data-tab="accounts">アカウント</button>
+      <a class="sidebar-nav-link" href="register.html">← レジ画面</a>
+      <button type="button" class="sidebar-logout-btn" id="logoutBtn">ログアウト</button>
+    </nav>
+
+    <main class="main-content">
+      <!-- ================= メニュー管理タブ ================= -->
+      <section class="tab-panel" id="tabMenu">
+        <h2 class="view-heading">メニュー管理</h2>
+
+        <form class="card menu-admin-form" id="menuAddForm">
+          <input type="text" id="newItemName" placeholder="商品名" required />
+          <input type="number" id="newItemPrice" placeholder="価格" min="1" step="1" required />
+          <input type="text" id="newItemCategory" placeholder="カテゴリ" required list="categoryOptions" />
+          <datalist id="categoryOptions">
+            <option value="フード"></option>
+            <option value="ドリンク"></option>
+            <option value="デザート"></option>
+          </datalist>
+          <button type="submit" class="btn btn-accent">追加</button>
+        </form>
+
+        <div class="menu-admin-list" id="menuAdminList"></div>
+      </section>
+
+      <!-- ================= 報告タブ（問題報告・メモ・ブックマーク） ================= -->
+      <section class="tab-panel" id="tabIssues" hidden>
+        <h2 class="view-heading">報告・メモ</h2>
+        <div class="card issue-filter-bar">
+          <label>
+            表示
+            <select id="issueFilter">
+              <option value="open">未解決の報告・メモ</option>
+              <option value="closed">解決済み</option>
+              <option value="all">すべての報告・メモ</option>
+              <option value="bookmarked">★ ブックマークした会計</option>
+            </select>
+          </label>
+          <button type="button" class="btn" id="issueReloadBtn">読み直す</button>
+        </div>
+        <div class="issue-admin-list" id="issueAdminList"></div>
+      </section>
+
+      <!-- ================= 売上タブ ================= -->
+      <section class="tab-panel" id="tabSales" hidden>
+        <h2 class="view-heading">売上</h2>
+
+        <div class="card date-range-bar">
+          <label>
+            From
+            <input type="date" id="salesFrom" />
+          </label>
+          <label>
+            To
+            <input type="date" id="salesTo" />
+          </label>
+          <button type="button" class="btn btn-accent" id="salesRunBtn">集計</button>
+          <a class="btn" id="salesExportLink" href="#">CSVダウンロード</a>
+        </div>
+
+        <div class="summary-cards" id="salesSummaryCards"></div>
+        <h3 class="summary-subheading">商品別販売数</h3>
+        <div class="summary-item-list" id="salesItemList"></div>
+      </section>
+
+      <!-- ================= アカウントタブ（貸与版） ================= -->
+      <section class="tab-panel" id="tabAccounts" hidden>
+        <h2 class="view-heading">アカウント</h2>
+
+        <form class="card account-form" id="userAddForm">
+          <strong>アカウントを追加</strong>
+          <div class="account-form-row">
+            <label>役割
+              <select id="newUserRole">
+                <option value="staff">スタッフ（レジ）</option>
+                <option value="admin">管理者</option>
+              </select>
+            </label>
+            <label>ID（半角英数字と . _ -、3〜32文字）
+              <input type="text" id="newUserLoginId" autocomplete="off" autocapitalize="off" spellcheck="false" minlength="3" maxlength="32" pattern="[A-Za-z0-9._\-]{3,32}" required />
+            </label>
+            <label>表示名
+              <input type="text" id="newUserName" maxlength="20" required />
+            </label>
+            <label>初期パスワード（10文字以上）
+              <input type="password" id="newUserPassword" minlength="10" maxlength="72" autocomplete="new-password" required />
+            </label>
+          </div>
+          <button type="submit" class="btn btn-accent">追加</button>
+        </form>
+
+        <div class="account-list" id="userList"></div>
+
+        <form class="card password-form" id="ownPasswordForm">
+          <strong>自分のパスワードを変更</strong>
+          <label>
+            現在のパスワード
+            <input type="password" id="ownCurrentPassword" autocomplete="current-password" required />
+          </label>
+          <label>
+            新しいパスワード（10文字以上、ID を含めない）
+            <input type="password" id="ownNewPassword" minlength="10" maxlength="72" autocomplete="new-password" required />
+          </label>
+          <label>
+            新しいパスワード（確認）
+            <input type="password" id="ownNewPasswordConfirm" minlength="10" maxlength="72" autocomplete="new-password" required />
+          </label>
+          <button type="submit" class="btn btn-accent">変更する</button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <div id="globalToast" class="toast" hidden aria-live="polite"></div>
+
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>

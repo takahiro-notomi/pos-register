@@ -1,0 +1,59 @@
+/* GitHub Pages 用デモ版だけで使う見た目（ログイン画面の「デモ版」の案内） */
+
+.login-shell {
+  flex-direction: column;
+  gap: var(--gap);
+}
+
+.demo-card {
+  width: 100%;
+  max-width: 360px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px 24px;
+}
+
+.demo-title {
+  margin: 0;
+  font-size: 16px;
+}
+
+.demo-text {
+  margin: 0;
+  font-size: 13px;
+  color: var(--color-text-muted);
+  line-height: 1.6;
+}
+
+.demo-text code {
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+.demo-accounts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.demo-accounts .btn {
+  min-height: 48px;
+  padding: 0 8px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.demo-reset {
+  align-self: flex-start;
+  padding: 4px 0;
+  border: none;
+  background: none;
+  font-family: inherit;
+  font-size: 13px;
+  color: var(--color-danger);
+  text-decoration: underline;
+  cursor: pointer;
+}

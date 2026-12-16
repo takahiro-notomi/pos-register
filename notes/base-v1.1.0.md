@@ -3,7 +3,7 @@
 > 貸与版のもとになった版（役割ごとの共有パスワードでログインする版）の変更記録。会計の機能は貸与版も同じ。
 > ログインやアカウントは貸与版で変わっているので `README.md` を参照（この文書のパスワード・ポート 8091 などの記述は、もとの版のもの）。
 
-2026-10-10 の本番運用で出た要望を入れた版。v1.0.0 の構成は `docs/v1.0.0.md` を参照。
+2026-10-10 の本番運用で出た要望を入れた版。v1.0.0 の構成は `notes/v1.0.0.md` を参照。
 既存の DB（`data/app.db`）はそのまま使える（最初のアクセスで自動的に移行する。売上・メニュー・パスワードは残る）。
 
 ---
@@ -127,7 +127,7 @@
 - `X-Robots-Tag: noindex`、`<meta name="robots">`、`robots.txt`（Disallow: /）、`Permissions-Policy`、HSTS（`COOKIE_SECURE=1` のとき）
 - `public/.htaccess`：HTTPS への転送、隠しファイル・バックアップ類の拒否、index.php／install.php 以外の PHP を実行させない、TRACE などを 405
 - `public/.user.ini`：エラー表示を止める、セッション設定、アップロード無効
-- 詳細とロリポップの管理パネルで行う設定は `docs/lolipop-security.md`
+- 詳細とロリポップの管理パネルで行う設定は `notes/lolipop-security.md`
 
 ---
 

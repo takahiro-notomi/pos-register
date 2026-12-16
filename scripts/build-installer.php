@@ -52,7 +52,7 @@ $guide = <<<TXT
   scripts/build-deploy.sh {$host} でビルドし直し、dist/install.php だけを {$folder}/public/ にアップロードして、
   新しい はじめに.txt の URL を開く（売上データ・メニュー・アカウント・設定は残る）。
 
-■ 貸し出しが終わったら（docs/lolipop-security.md の「貸し出しの終了」も参照）
+■ 貸し出しが終わったら（notes/lolipop-security.md の「貸し出しの終了」も参照）
   1. 管理画面で売上 CSV を書き出して渡す
   2. data/app.db を FTP でダウンロードして保管し、サーバーからは {$folder}/ ごと削除する
   3. ロリポップのサブドメイン設定と Cloudflare の DNS レコードを削除する

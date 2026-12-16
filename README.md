@@ -4,8 +4,8 @@
 ロリポップなどの共用サーバー（Apache + PHP 8.1 以上、`pdo_sqlite`、HTTPS）に置いて使う。
 別の出展者に貸し出すため、貸与先ごとにサブドメインと DB を分け、1人1アカウントでログインする。
 
-会計の機能（商品リスト・プロモード・会計の編集と問題報告・オフライン・戻る操作）は `docs/base-v1.1.0.md` を参照。
-出店1日目（v1.0.0）から2日目（v1.1.0）、貸与版までの変化とデザインの考え方は `docs/history.md` にまとめている。
+会計の機能（商品リスト・プロモード・会計の編集と問題報告・オフライン・戻る操作）は `notes/base-v1.1.0.md` を参照。
+出店1日目（v1.0.0）から2日目（v1.1.0）、貸与版までの変化とデザインの考え方は `notes/history.md` にまとめている。
 
 ## 構成
 
@@ -15,7 +15,9 @@ pages/  src/     HTML とサーバー側の処理
 db/              スキーマ・移行・初期データ
 config/  data/   設定のひな形と DB の置き場所（中身は Git に含めない）
 scripts/         手元サーバー・テスト・配置用ビルド
-docs/            機能の説明・セキュリティ対策
+notes/           機能の説明・セキュリティ対策
+demo/            GitHub Pages 用デモ版のサーバー代わり（ブラウザ内で動く API）
+docs/            GitHub Pages で公開するデモ版（scripts/build-pages.sh が作る。直接編集しない）
 ```
 
 ---
@@ -52,7 +54,7 @@ docs/            機能の説明・セキュリティ対策
 インストーラーで最初の管理者を作り、ログイン後に「アカウント」タブでスタッフを追加する。
 
 サブドメインのランダムな部分（スラグ）は、推測されにくいものにする（例: `openssl rand -hex 6（12文字）`）。
-ただし証明書の公開ログからドメイン名は見えるので、隠すことには頼らず、ID・パスワードで守る（`docs/lolipop-security.md`）。
+ただし証明書の公開ログからドメイン名は見えるので、隠すことには頼らず、ID・パスワードで守る（`notes/lolipop-security.md`）。
 
 ### 管理者のパスワードを忘れたとき
 `config/config.php` に `INITIAL_ADMIN_LOGIN_ID`（その管理者の ID）と `INITIAL_ADMIN_PASSWORD`（新しいパスワード、10文字以上）を書き、
@@ -71,3 +73,23 @@ php scripts/smoke-test.php         # アカウント・ロック・誰の会計�
 
 http://127.0.0.1:8096/login で、役割「管理者」・ID `admin`・パスワード `password1234` でログインする。
 この初期値は手元の確認用。サーバーではインストーラーで管理者を決め、初期値は使わない。
+
+---
+
+## GitHub Pages のデモ版（docs/）
+
+GitHub Pages では PHP が動かないので、`docs/` には PHP を使わないデモ版を置く。
+画面（`pages/*.html`・`public/css`・`public/js`）は本番と同じもので、API だけを `demo/backend.js` がブラウザの中で代わりに処理する。
+
+- データ（会計・メニュー・アカウント）はそのブラウザの localStorage にだけ保存され、どこにも送られない。端末どうしで共有もされない
+- ログイン画面の「管理者で試す」「スタッフで試す」で入れる（ID `admin` / `staff`、パスワード `password1234`）。「デモのデータを初期状態に戻す」で最初に戻せる
+- Service Worker（オフラインでの画面キャッシュ）は使わない。端末をオフラインにすると、オフライン会計のキューと再送は試せる
+- ロリポップ版（`public/`）には何も影響しない
+
+```
+./scripts/build-pages.sh           # public/・pages/・demo/ から docs/ を作り直す（絶対パスは相対パスに直す）
+./scripts/pages-preview.sh         # http://127.0.0.1:8097/pos-register/（Pages と同じサブパスで確認）
+```
+
+`public/`・`pages/`・`demo/` を変えたら `build-pages.sh` を流し直し、`docs/` も一緒にコミットする。
+公開の設定は GitHub の Settings → Pages で、Source を「Deploy from a branch」、Branch を `main`・フォルダを `/docs` にする。

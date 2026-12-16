@@ -1,6 +1,6 @@
 # Apache / LiteSpeed（ロリポップなど）用。
 # 実在するファイル（css/js など）以外はすべて index.php に回す。あわせて共用サーバーでできる防御を入れる。
-# 詳細は docs/lolipop-security.md
+# 詳細は notes/lolipop-security.md
 
 Options -Indexes -MultiViews
 DirectoryIndex index.php

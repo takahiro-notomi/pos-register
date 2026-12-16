@@ -9,6 +9,15 @@
         "8096"
       ],
       "port": 8096
+    },
+    {
+      "name": "pages-preview",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": [
+        "scripts/pages-preview.sh",
+        "8097"
+      ],
+      "port": 8097
     }
   ]
 }

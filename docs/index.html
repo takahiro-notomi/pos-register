@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>ログイン</title>
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/login.css" />
+  <link rel="stylesheet" href="demo/demo.css" />
+  <script src="demo/backend.js" data-page="login"></script>
+</head>
+<body>
+  <main class="login-shell">
+    <form class="card login-card" id="loginForm">
+      <h1 class="login-title">ログイン</h1>
+      <label class="login-field">
+        画面
+        <select id="loginRole">
+          <option value="staff">レジ（スタッフ）</option>
+          <option value="admin">管理画面（管理者）</option>
+        </select>
+      </label>
+      <label class="login-field">
+        ID
+        <input type="text" id="loginId" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" minlength="3" maxlength="32" pattern="[A-Za-z0-9._\-]{3,32}" required autofocus />
+      </label>
+      <label class="login-field">
+        パスワード
+        <input type="password" id="loginPassword" autocomplete="current-password" required />
+      </label>
+      <div class="login-error" id="loginError" hidden role="alert"></div>
+      <button type="submit" class="btn btn-accent" id="loginSubmit">ログイン</button>
+    </form>
+  </main>
+
+  <script type="module" src="js/login.js"></script>
+</body>
+</html>
