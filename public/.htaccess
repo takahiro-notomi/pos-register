@@ -1,0 +1,67 @@
+# Apache / LiteSpeed（ロリポップなど）用。
+# 実在するファイル（css/js など）以外はすべて index.php に回す。あわせて共用サーバーでできる防御を入れる。
+# 詳細は docs/lolipop-security.md
+
+Options -Indexes -MultiViews
+DirectoryIndex index.php
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # HTTP で来たら HTTPS へ（Cloudflare 経由のときは X-Forwarded-Proto を見る）
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+  # 以下は「ブラウザから直接来たリクエスト」だけに当てる（index.php への内部転送には当てない）
+  # 隠しファイル（.htaccess .user.ini .git など）
+  RewriteCond %{ENV:REDIRECT_STATUS} ^$
+  RewriteRule (^|/)\. - [R=404,L]
+  # バックアップや DB・設定のファイル
+  RewriteCond %{ENV:REDIRECT_STATUS} ^$
+  RewriteRule \.(bak|old|orig|save|swp|tmp|sql|sqlite|sqlite3|db|log|ini|sh|md|txt~|zip|tar|gz)$ - [NC,R=404,L]
+  # index.php と install.php（トークン付き）以外の PHP は直接実行させない
+  RewriteCond %{ENV:REDIRECT_STATUS} ^$
+  RewriteCond %{REQUEST_URI} !^/(index|install)\.php$
+  RewriteRule \.(php|phtml|phar)$ - [NC,R=404,L]
+  # 使わない HTTP メソッド（TRACE など）
+  RewriteCond %{REQUEST_METHOD} !^(GET|HEAD|POST|PUT|PATCH|DELETE)$
+  RewriteRule ^ - [R=405,L]
+
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteRule ^ index.php [L,QSA]
+</IfModule>
+
+# 隠しファイルは mod_rewrite がなくても拒否する
+<FilesMatch "^\.">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+# 静的ファイル（css/js/robots.txt）にもセキュリティヘッダーを付ける（PHP の応答には index.php が付ける）
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "no-referrer"
+  Header always set X-Robots-Tag "noindex, nofollow, noarchive"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always unset X-Powered-By
+  # 更新がすぐ反映されるよう、css/js は毎回確認させる（Service Worker も同じ）
+  <FilesMatch "\.(css|js)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+
+# 管理画面を特定の場所（店舗や自宅の回線）からだけ使えるようにする場合は、次のコメントを外して IP を書く。
+# Cloudflare 経由のときは REMOTE_ADDR が Cloudflare になるので、この方法ではなく Cloudflare Access を使う。
+# <IfModule mod_rewrite.c>
+#   RewriteCond %{REQUEST_URI} ^/(admin|api/admin/)
+#   RewriteCond %{REMOTE_ADDR} !^203\.0\.113\.10$
+#   RewriteRule ^ - [R=403,L]
+# </IfModule>

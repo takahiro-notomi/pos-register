@@ -1,0 +1,595 @@
+/* レジ画面・管理画面で共通の部品（商品リスト・ダイアログ・編集画面・報告） */
+
+/* ---------- 会計の商品リスト（文字だけ・グレー・中央寄せ） ---------- */
+
+.order-lines {
+  width: 100%;
+  max-height: 30vh;
+  overflow-y: auto;
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+.order-lines:empty {
+  display: none;
+}
+
+.order-line {
+  font-size: 15px;
+  line-height: 1.6;
+  word-break: break-word;
+}
+
+/* ---------- ダイアログ ---------- */
+
+.app-dialog {
+  width: min(560px, calc(100vw - 24px));
+  max-height: calc(100vh - 24px);
+  border: none;
+  border-radius: var(--radius-lg);
+  padding: 0;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+  color: var(--color-text);
+  font-family: var(--font-family);
+}
+
+.app-dialog-wide {
+  width: min(760px, calc(100vw - 24px));
+}
+
+.app-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.app-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.app-dialog-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.app-dialog-title {
+  flex: 1;
+  margin: 0;
+  font-size: 18px;
+}
+
+.app-dialog-close {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0;
+  font-size: 18px;
+}
+
+.app-dialog-body {
+  padding: 14px 16px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.app-dialog-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 12px 16px;
+  border-top: 1px solid var(--color-border);
+}
+
+.app-dialog-footer:empty {
+  display: none;
+}
+
+.field-label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+}
+
+.issue-textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  font-family: inherit;
+  font-size: 16px;
+  resize: vertical;
+}
+
+/* ---------- コマンド選択（ヘルプ） ---------- */
+
+.command-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.command-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  text-align: left;
+  width: 100%;
+}
+
+.command-label {
+  font-size: 17px;
+}
+
+.command-desc {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.help-usage {
+  margin-top: 14px;
+  font-size: 14px;
+}
+
+.help-usage summary {
+  cursor: pointer;
+  font-weight: 800;
+}
+
+.help-usage-list {
+  padding-left: 20px;
+  line-height: 1.6;
+}
+
+/* ---------- 会計の編集画面 ---------- */
+
+.editor-note {
+  margin: 0 0 10px;
+  padding: 8px 12px;
+  border-radius: var(--radius);
+  background: var(--color-editing-bg);
+  font-size: 13px;
+}
+
+.editor-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.editor-line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.editor-line.is-editing {
+  border: 2px solid var(--color-editing);
+  background: var(--color-editing-bg);
+}
+
+.editor-line-name {
+  flex: 1;
+  min-width: 120px;
+  font-size: 16px;
+}
+
+.editor-line-qty {
+  font-size: 18px;
+  font-weight: 900;
+  min-width: 48px;
+}
+
+.editor-line-subtotal {
+  min-width: 80px;
+  text-align: right;
+  font-weight: 800;
+}
+
+.editor-small-btn {
+  min-height: 44px;
+  min-width: 0;
+  padding: 6px 14px;
+  font-size: 14px;
+}
+
+.editor-select {
+  flex: 1;
+  min-width: 160px;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  font-family: inherit;
+  font-size: 16px;
+}
+
+.editor-stepper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.editor-stepper .qty-btn {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.editor-stepper .qty-value {
+  min-width: 28px;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.editor-add-btn {
+  margin-top: 8px;
+  width: 100%;
+  min-height: 48px;
+  font-size: 15px;
+}
+
+.editor-received-input {
+  width: 140px;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 800;
+  text-align: right;
+}
+
+.editor-summary {
+  margin-top: 14px;
+  padding: 12px;
+  border-radius: var(--radius);
+  background: var(--color-bg);
+}
+
+.editor-summary > div {
+  display: flex;
+  justify-content: space-between;
+  font-size: 18px;
+}
+
+.editor-summary .error-message {
+  margin: 8px 0 0;
+}
+
+.editor-unsaved {
+  margin: 8px 0 0;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--color-report);
+}
+
+.thread-subheading {
+  margin: 16px 0 8px;
+  font-size: 15px;
+}
+
+.thread-subheading:first-child {
+  margin-top: 0;
+}
+
+/* ---------- 報告・メモ ---------- */
+
+.issue-order-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: baseline;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  border-radius: var(--radius);
+  background: var(--color-bg);
+  font-size: 14px;
+}
+
+.issue-meta {
+  font-size: 12px;
+  color: var(--color-text-muted);
+  font-weight: 600;
+}
+
+.revision-list {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.issue-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.issue-card {
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-report);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+}
+
+.issue-card.issue-closed {
+  border-left-color: var(--color-text-muted);
+  opacity: 0.8;
+}
+
+.issue-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.issue-body,
+.issue-comment p {
+  margin: 8px 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 15px;
+}
+
+.issue-comments {
+  border-left: 2px solid var(--color-border);
+  padding-left: 10px;
+}
+
+.issue-comment {
+  padding: 4px 0;
+}
+
+.issue-comment-form {
+  margin-top: 8px;
+}
+
+.issue-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.issue-actions .btn {
+  min-height: 40px;
+  font-size: 14px;
+  padding: 6px 14px;
+}
+
+.badge-report {
+  background: var(--color-report);
+}
+
+.badge-memo {
+  background: var(--color-memo);
+}
+
+/* 確認・入力の小さいダイアログ（ブラウザの confirm / prompt の代わり） */
+.app-dialog-small {
+  width: min(420px, calc(100vw - 24px));
+}
+
+.app-dialog-message {
+  margin: 0 0 8px;
+  font-size: 16px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+/* =====================================================================
+   ダイアログをタブレット・スマホで見やすく・書きやすくする
+   ===================================================================== */
+
+.app-dialog {
+  width: min(640px, calc(100vw - 32px));
+  max-height: calc(var(--app-vh, 100vh) - 32px);
+  font-size: 16px;
+}
+
+.app-dialog-wide {
+  width: min(880px, calc(100vw - 32px));
+}
+
+.app-dialog-title {
+  font-size: 20px;
+}
+
+.app-dialog-body {
+  padding: 16px 20px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.app-dialog-footer {
+  padding: 12px 20px calc(12px + env(safe-area-inset-bottom));
+}
+
+.app-dialog-footer .btn {
+  min-height: 52px;
+  min-width: 120px;
+  font-size: 17px;
+}
+
+.editor-line {
+  padding: 10px 12px;
+}
+
+.editor-line-name {
+  font-size: 17px;
+}
+
+.editor-small-btn {
+  min-height: 48px;
+  min-width: 64px;
+  font-size: 15px;
+}
+
+.issue-textarea {
+  min-height: 48px;
+}
+
+textarea.issue-textarea {
+  min-height: 140px;
+}
+
+/* iPad など：画面いっぱい近くまで広げる */
+@media (max-width: 1024px) {
+  .app-dialog,
+  .app-dialog-wide {
+    width: calc(100vw - 48px);
+  }
+
+  .app-dialog-small {
+    width: min(480px, calc(100vw - 48px));
+  }
+}
+
+/* iPhone など：確認以外のダイアログは全画面で出す */
+@media (max-width: 640px) {
+  .app-dialog,
+  .app-dialog-wide {
+    width: 100vw;
+    max-width: 100vw;
+    height: var(--app-vh, 100dvh);
+    max-height: var(--app-vh, 100dvh);
+    margin: 0;
+    top: var(--app-vt, 0px);
+    left: 0;
+    border-radius: 0;
+  }
+
+  .app-dialog-small {
+    width: calc(100vw - 24px);
+    height: fit-content;
+    max-height: calc(var(--app-vh, 100dvh) - 24px);
+    inset: 0;
+    margin: auto;
+    border-radius: var(--radius-lg);
+  }
+
+  .app-dialog-header {
+    padding: calc(10px + env(safe-area-inset-top)) 16px 10px;
+  }
+
+  .app-dialog-body {
+    padding: 14px 16px;
+  }
+
+  .app-dialog-footer {
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+  }
+
+  .app-dialog-footer .btn {
+    flex: 1;
+    min-width: 0;
+  }
+
+  /* 編集画面：1行目に商品名、2行目に個数・小計・ボタン */
+  .editor-line-name {
+    flex: 1 1 100%;
+  }
+
+  .editor-line-subtotal {
+    margin-left: auto;
+  }
+
+  .editor-select {
+    flex: 1 1 100%;
+  }
+
+  .editor-stepper {
+    flex: 1;
+  }
+
+  .editor-received .editor-line-name {
+    flex: 1 1 auto;
+  }
+
+  .editor-received-input {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+  }
+
+  .command-label {
+    font-size: 16px;
+  }
+}
+
+/* Safari（iPad・iPhone）対策：本文が高さ0に潰れて文字が切れないよう、
+   本文は中身の高さを基準にし、入りきらないときだけ縮めてスクロールさせる。見出しと下のボタンは縮めない */
+.app-dialog-header,
+.app-dialog-footer {
+  flex-shrink: 0;
+}
+
+.app-dialog-body {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+/* キーボードが出ているとき（iPad の横向きなど）：ダイアログを見えている範囲の上端に寄せ、
+   キーボードに隠れない高さまで縮める（中の入力欄は自動で見える位置までスクロールする） */
+.keyboard-open .app-dialog {
+  top: calc(var(--app-vt, 0px) + 8px);
+  bottom: auto;
+  margin-top: 0;
+  margin-bottom: 0;
+  max-height: calc(var(--app-vh, 100vh) - 16px);
+}
+
+@media (max-width: 640px) {
+  .keyboard-open .app-dialog:not(.app-dialog-small) {
+    top: var(--app-vt, 0px);
+    max-height: var(--app-vh, 100dvh);
+    height: var(--app-vh, 100dvh);
+  }
+}
+
+/* キーボードが出ているときは、入力欄の場所を空けるため見出しとボタンを小さくする */
+.keyboard-open .app-dialog-header {
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+
+.keyboard-open .app-dialog-title {
+  font-size: 16px;
+}
+
+.keyboard-open .app-dialog-close {
+  min-height: 36px;
+  min-width: 36px;
+}
+
+.keyboard-open .app-dialog-body {
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+.keyboard-open .app-dialog-footer {
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+
+.keyboard-open .app-dialog-footer .btn {
+  min-height: 44px;
+}
+
+.keyboard-open textarea.issue-textarea {
+  min-height: 72px;
+}
+
+/* 会計の内容はタイトルの番号でわかるので、入力中は隠す */
+.keyboard-open .issue-order-summary {
+  display: none;
+}

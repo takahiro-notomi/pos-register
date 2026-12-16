@@ -1,0 +1,303 @@
+/* ---------- メニュー管理タブ ---------- */
+
+.menu-admin-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: var(--gap);
+  flex-shrink: 0;
+}
+
+.menu-admin-form input {
+  padding: 10px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  font-size: 15px;
+  font-family: inherit;
+}
+
+.menu-admin-form #newItemName {
+  flex: 2;
+  min-width: 140px;
+}
+
+.menu-admin-form #newItemPrice {
+  flex: 1;
+  min-width: 90px;
+}
+
+.menu-admin-form #newItemCategory {
+  flex: 1;
+  min-width: 110px;
+}
+
+.menu-admin-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 var(--gap) var(--gap);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.menu-admin-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.menu-admin-row .menu-admin-name {
+  flex: 2;
+  min-width: 120px;
+  font-weight: 800;
+}
+
+.menu-admin-row .menu-admin-price {
+  min-width: 70px;
+  font-weight: 800;
+}
+
+.menu-admin-row .menu-admin-category {
+  min-width: 90px;
+  color: var(--color-text-muted);
+}
+
+.menu-admin-row .soldout-toggle-btn {
+  cursor: pointer;
+  border: none;
+}
+
+.menu-admin-row input {
+  padding: 8px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  font-size: 14px;
+  font-family: inherit;
+}
+
+.menu-admin-row .edit-name {
+  flex: 2;
+  min-width: 120px;
+}
+
+.menu-admin-row .edit-price {
+  min-width: 80px;
+}
+
+.menu-admin-row .edit-category {
+  min-width: 100px;
+}
+
+/* ---------- 売上タブ ---------- */
+
+.date-range-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin: var(--gap);
+  flex-shrink: 0;
+}
+
+.date-range-bar label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.date-range-bar input[type="date"] {
+  padding: 8px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  font-size: 15px;
+  font-family: inherit;
+}
+
+/* ---------- パスワードタブ ---------- */
+
+.password-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 420px;
+  margin: var(--gap);
+}
+
+.password-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 700;
+}
+
+.password-form input,
+.password-form select {
+  padding: 10px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  font-size: 15px;
+  font-family: inherit;
+}
+
+.password-form .password-note {
+  margin: 0;
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.password-form .btn {
+  align-self: flex-start;
+}
+
+/* ---------- 報告タブ ---------- */
+
+.tab-count {
+  display: inline-block;
+  min-width: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--color-report);
+  color: #fff;
+  font-size: 12px;
+  text-align: center;
+}
+
+.tab-count[hidden] {
+  display: none;
+}
+
+.issue-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 16px;
+  margin: var(--gap);
+  flex-shrink: 0;
+}
+
+.issue-filter-bar label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.issue-filter-bar select {
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  font-size: 15px;
+  font-family: inherit;
+}
+
+.issue-admin-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 var(--gap) var(--gap);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.issue-admin-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  width: 100%;
+}
+
+.issue-admin-row:hover {
+  border-color: var(--color-text-muted);
+}
+
+.issue-admin-main {
+  flex: 1;
+  min-width: 200px;
+}
+
+.issue-admin-body {
+  margin: 4px 0 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 14px;
+}
+
+/* ---------- アカウントタブ（貸与版） ---------- */
+
+.account-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: var(--gap);
+  flex-shrink: 0;
+}
+
+.account-form-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.account-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--color-text-muted);
+  flex: 1;
+  min-width: 160px;
+}
+
+.account-form input,
+.account-form select {
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  font-size: 15px;
+  font-family: inherit;
+}
+
+.account-form .btn {
+  align-self: flex-start;
+}
+
+.account-list {
+  padding: 0 var(--gap);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.account-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.account-row.is-inactive {
+  opacity: 0.6;
+}
+
+.account-row .account-name {
+  flex: 1;
+  min-width: 160px;
+}
+
+.account-row .btn {
+  min-height: 40px;
+  font-size: 14px;
+  padding: 6px 12px;
+}

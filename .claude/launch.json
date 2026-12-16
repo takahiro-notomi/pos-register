@@ -1,0 +1,14 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "rental-dev",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": [
+        "scripts/dev-server.sh",
+        "8096"
+      ],
+      "port": 8096
+    }
+  ]
+}

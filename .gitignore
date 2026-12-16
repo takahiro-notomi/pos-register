@@ -1,0 +1,15 @@
+# 手元の DB・セッション
+data/*.db
+data/*.db-wal
+data/*.db-shm
+data/sessions/
+
+# 設定（パスワードを書くため Git に含めない。ひな形は .env.example / config/config.example.php）
+.env
+config/config.php
+
+# ビルドでできるもの
+dist/
+
+.DS_Store
+.claude/settings.local.json

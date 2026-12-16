@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>レジ画面</title>
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/register.css" />
+  <link rel="stylesheet" href="/css/order-ui.css" />
+</head>
+<body data-mode="normal" data-net="online">
+  <!-- 状態の枠（オフライン=赤、プロモード=オレンジ）。操作の邪魔にならないよう pointer-events: none -->
+  <div class="status-frame" aria-hidden="true"></div>
+  <div class="sync-bar" id="syncBar" hidden aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <nav class="sidebar">
+      <div class="status-panel">
+        <div class="net-badge" id="netBadge" role="status" aria-live="polite">● オンライン</div>
+        <div class="pro-badge" id="proBadge" hidden>⚡ PRO</div>
+        <div class="user-badge" id="userBadge"></div>
+      </div>
+      <button class="sidebar-tab active" data-tab="order">注文入力</button>
+      <button class="sidebar-tab" data-tab="history">会計履歴 <span class="tab-count" id="historyIssueCount" hidden></span></button>
+      <button class="sidebar-tab" data-tab="summary">売上集計</button>
+      <button type="button" class="sidebar-tool-btn pro-toggle" id="proToggle" aria-pressed="false">⚡ プロモード <span class="pro-toggle-state">OFF</span></button>
+      <button type="button" class="sidebar-tool-btn" id="helpBtn">？ ヘルプ・操作</button>
+      <a class="sidebar-nav-link" id="adminNavLink" hidden href="/admin">⚙ 管理画面</a>
+      <button type="button" class="sidebar-logout-btn" id="logoutBtn">ログアウト</button>
+    </nav>
+
+    <main class="main-content">
+      <!-- ================= 注文入力タブ ================= -->
+      <section class="tab-panel" id="tabOrder">
+        <!-- 保存済みの会計を修正しているときの帯 -->
+        <div class="saved-banner" id="savedBanner" hidden>
+          <span class="saved-banner-text" id="savedBannerText"></span>
+          <button type="button" class="btn saved-banner-btn" id="stopEditingBtn">修正をやめる</button>
+          <button type="button" class="btn btn-danger saved-banner-btn" id="cancelSavedBtn">この会計を取り消す</button>
+        </div>
+
+        <div class="order-step-indicator" id="orderStepIndicator">
+          <div class="order-step" data-step="menu">メニュー</div>
+          <div class="order-step step-normal" data-step="payment">金額入力</div>
+          <div class="order-step step-normal" data-step="change">お釣り</div>
+          <div class="order-step step-pro" data-step="proTotal">合計・完了</div>
+          <div class="order-step" data-step="complete">完了</div>
+        </div>
+
+        <!-- 画面1: メニュー選択 -->
+        <div class="order-screen" id="screenMenu">
+          <h2 class="view-heading">商品を選んでください</h2>
+          <nav class="category-nav" id="categoryNav"></nav>
+          <div class="menu-layout">
+            <div class="menu-area" id="menuArea"></div>
+            <aside class="cart-panel">
+              <div class="cart-items" id="cartItems"></div>
+              <div class="cart-total" id="cartTotal">¥0</div>
+              <button class="btn btn-accent proceed-btn" id="proceedBtn" disabled>会計へ進む →</button>
+            </aside>
+          </div>
+        </div>
+
+        <!-- 画面2: 預り金入力 -->
+        <div class="order-screen" id="screenPayment" hidden>
+          <div class="checkout-layout">
+            <button class="btn back-btn" id="backToMenuBtn">← 商品を修正</button>
+            <h2 class="checkout-heading">お会計 - 合計金額</h2>
+            <div class="due-total" id="dueTotal">¥0</div>
+            <div class="order-lines" id="paymentLines"></div>
+
+            <div class="keypad-section">
+              <div class="keypad-display">
+                <div class="keypad-label">預り金</div>
+                <div class="keypad-amount" id="receivedDisplay">¥0</div>
+              </div>
+              <div class="quick-cash" id="quickCash"></div>
+              <div class="keypad-grid" id="keypad"></div>
+            </div>
+
+            <button class="btn btn-accent confirm-btn" id="confirmBtn" disabled>確定</button>
+            <div class="error-message" id="errorMessage" hidden aria-live="polite"></div>
+          </div>
+        </div>
+
+        <!-- 画面2'（プロモード）: 合計表示＆完了 -->
+        <div class="order-screen" id="screenProTotal" hidden>
+          <div class="change-layout pro-total-layout">
+            <button class="btn back-btn" id="proBackBtn">← 商品を修正</button>
+            <div class="pro-total-label">⚡ プロモード ・ ちょうど受け取り</div>
+            <h2 class="checkout-heading">合計金額</h2>
+            <div class="change-amount pro-total-amount" id="proTotalDisplay">¥0</div>
+            <div class="order-lines" id="proLines"></div>
+            <button class="btn btn-accent done-btn" id="proDoneBtn">完了</button>
+            <div class="error-message" id="proErrorMessage" hidden aria-live="polite"></div>
+          </div>
+        </div>
+
+        <!-- 画面3: お釣り表示 -->
+        <div class="order-screen" id="screenChange" hidden>
+          <div class="change-layout">
+            <div class="change-back-row">
+              <button class="btn back-btn" id="changeBackToMenuBtn">← 商品を修正</button>
+              <button class="btn back-btn" id="changeBackToPaymentBtn">← 預り金を修正</button>
+            </div>
+            <h2 class="checkout-heading">お釣り</h2>
+            <div class="change-amount" id="changeAmountDisplay">¥0</div>
+            <div class="change-detail" id="changeDetail"></div>
+            <div class="offline-note" id="changeOfflineNote" hidden>オフラインのため端末に保存しました（つながったら自動で送信します）</div>
+            <div class="mode-next-note" id="changeModeNote" hidden></div>
+            <div class="order-lines" id="changeLines"></div>
+            <button class="btn btn-accent done-btn" id="doneBtn">完了</button>
+          </div>
+        </div>
+
+        <!-- 画面4: 完了演出（数秒で自動的にメニューへ戻る） -->
+        <div class="order-screen" id="screenComplete" hidden>
+          <div class="complete-layout">
+            <div class="complete-check">✓</div>
+            <h2 class="complete-heading">ご注文ありがとうございました</h2>
+            <p class="complete-hint">画面をタップすると、すぐ次の会計へ</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 会計履歴タブ ================= -->
+      <section class="tab-panel" id="tabHistory" hidden>
+        <h2 class="view-heading">会計履歴</h2>
+        <div class="history-hint" id="historyHint" hidden></div>
+        <div class="history-toolbar">
+          <label class="history-filter">表示
+            <select id="historyFilter">
+              <option value="all">すべての会計</option>
+              <option value="mine">自分の会計</option>
+              <option value="issues">未解決の報告がある会計</option>
+              <option value="bookmarked">★ ブックマーク</option>
+            </select>
+          </label>
+          <button type="button" class="btn history-reload-btn" id="historyReloadBtn">読み直す</button>
+        </div>
+        <div class="history-list" id="historyList"></div>
+      </section>
+
+      <!-- ================= 売上集計タブ ================= -->
+      <section class="tab-panel" id="tabSummary" hidden>
+        <h2 class="view-heading">売上集計</h2>
+        <div class="summary-cards" id="summaryCards"></div>
+        <h3 class="summary-subheading">商品別販売数</h3>
+        <div class="summary-item-list" id="summaryItemList"></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="globalToast" class="toast" hidden aria-live="polite"></div>
+
+  <script type="module" src="/js/register.js"></script>
+</body>
+</html>
